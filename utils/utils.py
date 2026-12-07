@@ -19,7 +19,7 @@ def get_iso_3166_2_codes():
     )
 
     df_actors = pd.read_csv(fl_actors)[
-        ["#country_code_alpha2", "subdivision_code_iso3166-2", "subdivision_name"]
+        ["#country_code_alpha2", "subdivision_code_iso3166-2", "subdivision_name", "category", "localVariant"]
     ].rename(
         columns={"subdivision_code_iso3166-2": "actor_id", "subdivision_name":"name", "#country_code_alpha2": "country_iso2"}
     )
@@ -39,8 +39,8 @@ def get_country_codes():
         / "countries.csv"
     )
 
-    df_actors = pd.read_csv(fl_actors)[
-        ["#country_code_alpha2", "country_code_alpha3"]
+    df_actors = pd.read_csv(fl_actors, keep_default_na=False, na_values=[""])[
+        ["#country_code_alpha2", "country_code_alpha3", "name_short", "name_long"]
     ].rename(
         columns={"#country_code_alpha2": "actor_id", "country_code_alpha3": "iso3"}
     )
