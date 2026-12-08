@@ -101,7 +101,7 @@ def main():
     df = (
         df_data.merge(df_gloss, left_on="Var", right_on="Code")
         .loc[lambda x: x["Variable"].str.contains("consumption", case=False, na=False)]
-        .query("Units.isin(['Exajoules', 'Petajoules'])")
+        .query("Units.isin(['Exajoules'])") # excluding 'Petajoules'
         .merge(df_actors, left_on="ISO3166_alpha3", right_on="iso3")
         .rename(columns={"Year": "year", "Value": "consumption", "Units": "units"})
         .assign(

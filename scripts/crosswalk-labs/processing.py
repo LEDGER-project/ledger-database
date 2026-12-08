@@ -149,6 +149,7 @@ def main():
     df_data = (
         df
         .merge(df_out[["locode", "geoid"]], on="geoid")
+        .loc[lambda x: x["geoid"].ne(1523150)] # two geoids for Kailua (1523150 and 1523000), I think 1523000 is correct
         .assign(sector = lambda x:  x["sector"].replace(sector_dictionary))
         .assign(emissions = lambda x: x["co2"] * megatonne_to_tonne )
         .query("sector != 'scope2 total'")

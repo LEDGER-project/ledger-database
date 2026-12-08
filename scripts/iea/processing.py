@@ -88,7 +88,7 @@ if __name__ == "__main__":
 
     replace_dict = {
         "country":{
-            "China (incl. Hong Kong, China)": "China",
+            #"China (incl. Hong Kong, China)": "China",
             "Chinese Taipei": "Taiwan",
             "Czech Republic": "Czechia",
             "DPR of Korea": "North Korea",
@@ -112,6 +112,7 @@ if __name__ == "__main__":
         pd.read_excel(fl, sheet_name='GHG Energy', header=16)
         .rename(columns={"Region/Country/Economy":"country"})
         .dropna()
+        .loc[lambda x: x["country"] != "China (incl. Hong Kong, China)"]
         .melt(
             id_vars=["country"],
             value_vars= [year for year in range(1971, 2025+1)],
@@ -126,11 +127,12 @@ if __name__ == "__main__":
             actor_id=lambda x: x["actor_id"].mask(
                 x["country"].eq("Congo (the Democratic Republic of the)"),
                 "CD",
-            ),
+            ).mask(x["country"].eq("Congo"), "CG"),
             emissions = lambda x: x["emissions"] * 1_000_000,
             units = "tonnes * CO2",
             gases_included = "CO2, CH4, N20"
         )
+        .drop_duplicates()
         .loc[:, ["actor_id", "year", "emissions", "units", "gases_included"]]
         .astype({
             "year": int,
