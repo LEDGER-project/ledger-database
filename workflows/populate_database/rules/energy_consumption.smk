@@ -1,8 +1,3 @@
-
-#!!
-#!!  has duplicates in AR:2010:biofuels
-#!! 
-
 rule statistical_review_world_energy:
     input:
         "logs/iso-3166-1.log"
@@ -10,3 +5,11 @@ rule statistical_review_world_energy:
         "logs/statistical-review-world-energy.log"
     shell:
         "importer bulk statistical-review-world-energy  > {output}"
+
+rule energy_institute:
+    input:
+        "logs/iso-3166-2.log"
+    output:
+        "logs/energy-institute.log"
+    shell:
+        "importer bulk energy-institute  > {output}"

@@ -6,7 +6,7 @@ include: "rules/emissions.smk"
 include: "rules/gwp.smk"
 include: "rules/sectors.smk"
 include: "rules/initiatives.smk"
-# include: "rules/energy_consumption.smk"
+include: "rules/energy_consumption.smk"
 
 rule all:
     input:
@@ -32,6 +32,11 @@ rule all:
         "logs/au-state-emissions.log",
         "logs/carbon-monitor-cities.log",
         "logs/c40.log",
-        "logs/us-climate-alliance.log"
-        "logs/eia.log
-        #"logs/crosswalk-labs.log"
+        "logs/us-climate-alliance.log",
+        "logs/eia.log",
+        "logs/iea.log",
+        "logs/ceads.log",
+        "logs/climate-watch.log",
+        "logs/statistical-review-world-energy.log",
+        "logs/energy-institute.log",
+        "logs/crosswalk-labs.log" 

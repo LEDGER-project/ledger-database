@@ -11,11 +11,12 @@ rule world_bank_gdp:
 
 #---------------------------------------------------
 # DOSE dataset (this is imports population and gdp)
+# this already done for dose population
 #---------------------------------------------------
-rule dose:
-    input:
-        "logs/iso-3166-2.log"
-    output:
-        "logs/dose.log"
-    shell:
-        "importer bulk dose > {output}"
+#rule dose:
+#    input:
+#        "logs/iso-3166-2.log"
+#    output:
+#        "logs/dose.log"
+#    shell:
+#        "importer bulk dose > {output}"
